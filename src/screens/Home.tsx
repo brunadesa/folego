@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Icon } from '../components/Icon'
 import { FavButton, IntensityMeter, JumpBadge, MODALITY_ICON, WorkoutCard } from '../components/ui'
 import { LEVEL_LABEL, MODALITY_LABEL } from '../data/workouts'
+import { useOnline } from '../lib/pwa'
 import { weekStats } from '../lib/storage'
 import { BUCKETS, bucketOf, fmtClock, hasJumps, totalSeconds, type DurationBucket } from '../lib/timeline'
 import { navigate, useStore } from '../store'
@@ -13,6 +14,7 @@ export function Home() {
   const [bucket, setBucket] = useState<DurationBucket | null>(null)
   const [noJump, setNoJump] = useState(prefs.noJumpDefault)
   const [pick, setPick] = useState(0)
+  const online = useOnline()
 
   const options = useMemo(() => {
     if (!bucket) return []
@@ -36,6 +38,11 @@ export function Home() {
           Fôlego
         </div>
         <p className="home-sub">Treinos curtos em casa, sem equipamento.</p>
+        {!online && (
+          <p className="offline-pill" role="status">
+            <span className="dot" aria-hidden="true" /> Sem internet: tudo continua funcionando
+          </p>
+        )}
       </header>
 
       {active && (

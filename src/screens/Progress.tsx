@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Icon } from '../components/Icon'
 import { MODALITY_ICON, Sheet, Toggle, TopBar } from '../components/ui'
+import { useOfflineReady } from '../lib/pwa'
 import { weekStats } from '../lib/storage'
 import { fmtClock } from '../lib/timeline'
 import { navigate, useStore } from '../store'
@@ -10,6 +11,7 @@ const fmtDate = new Intl.DateTimeFormat('pt-BR', { weekday: 'short', day: '2-dig
 export function Progress() {
   const { history, prefs, setPrefs, clearHistory, custom } = useStore()
   const [confirm, setConfirm] = useState(false)
+  const offlineReady = useOfflineReady()
   const week = weekStats(history, Date.now())
   const totalMin = Math.round(history.reduce((s, h) => s + h.activeSeconds, 0) / 60)
 
@@ -99,6 +101,11 @@ export function Progress() {
         <Toggle label="Vibração" hint="Em celulares compatíveis" checked={prefs.vibration} onChange={(v) => setPrefs({ ...prefs, vibration: v })} />
         <Toggle label="Sugerir sem saltos" hint="Já marca “Hoje sem saltos” no início" checked={prefs.noJumpDefault} onChange={(v) => setPrefs({ ...prefs, noJumpDefault: v })} />
         <p className="muted small">Tudo fica salvo apenas neste aparelho, sem cadastro.</p>
+        {offlineReady && (
+          <p className="offline-ok small" data-testid="offline-ready">
+            <Icon name="check" size={16} /> App guardado neste aparelho: funciona sem internet.
+          </p>
+        )}
         {history.length > 0 && (
           <button type="button" className="btn btn-ghost danger-text" onClick={() => setConfirm(true)}>
             <Icon name="trash" size={18} /> Apagar histórico
