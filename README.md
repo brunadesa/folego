@@ -24,3 +24,7 @@ npm run e2e                        # fluxo completo no navegador (precisa do `np
 - `src/lib/session.ts` — motor do treino, baseado no relógio (sobrevive a troca de aba, tela bloqueada e recarga).
 - `src/lib/storage.ts` — histórico, favoritos, treinos próprios e preferências no `localStorage`.
 - `src/screens/` — Início, Treinos, Pré-visualização, Player, Resumo, Criar e Progresso.
+
+## Publicação (GitHub Pages)
+
+A cada envio para `main`, o workflow `.github/workflows/deploy.yml` roda os testes, gera o build e publica em `https://brunadesa.github.io/folego/`. Ativação única: **Settings → Pages → Source: GitHub Actions**.
