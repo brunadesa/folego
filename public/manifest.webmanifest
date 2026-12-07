@@ -1,0 +1,10 @@
+{
+  "name": "Fôlego · treinos rápidos",
+  "short_name": "Fôlego",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FBF7F2",
+  "theme_color": "#6C4DF6",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -1,0 +1,26 @@
+# Fôlego · treinos rápidos
+
+App web (React + TypeScript + Vite) para treinos em casa de 5, 10, 15 ou 20 minutos, sem equipamento e sem cadastro.
+
+## Executar
+
+```bash
+npm install
+npm run dev
+```
+
+Abra `http://localhost:5173`. Para testar no celular, use o endereço "Network" que o Vite mostra (celular e computador na mesma rede Wi‑Fi).
+
+```bash
+npm run build && npm run preview   # versão de produção
+npm test                           # testes de lógica (durações, timer, histórico)
+npm run e2e                        # fluxo completo no navegador (precisa do `npm run dev` rodando)
+```
+
+## Estrutura
+
+- `src/data/` — catálogo de exercícios (com passo a passo e versão mais fácil) e 12 treinos.
+- `src/lib/timeline.ts` — monta a sequência real de intervalos; a duração anunciada sai daqui.
+- `src/lib/session.ts` — motor do treino, baseado no relógio (sobrevive a troca de aba, tela bloqueada e recarga).
+- `src/lib/storage.ts` — histórico, favoritos, treinos próprios e preferências no `localStorage`.
+- `src/screens/` — Início, Treinos, Pré-visualização, Player, Resumo, Criar e Progresso.
